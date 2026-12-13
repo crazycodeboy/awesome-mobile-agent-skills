@@ -1,0 +1,145 @@
+<p align="center">
+  <img src="assets/banner.svg" width="100%" alt="Awesome Mobile Agent Skills — Production skills, auto stack router & deterministic audit scripts for Flutter, React Native, Android, iOS & HarmonyOS">
+</p>
+
+<h1 align="center">Awesome Mobile Agent Skills</h1>
+
+<p align="center">
+  <strong>Ship production Flutter, React Native, Android, iOS &amp; HarmonyOS apps with AI coding agents.</strong><br>
+  12 battle-tested engineering skills + auto stack router + 8 zero-dependency verification scripts.<br>
+  Works with Claude Code, Codex CLI, Cursor, Gemini CLI, Antigravity &amp; any open Agent Skills client.
+</p>
+
+<p align="center">
+  <strong>English</strong> ·
+  <a href="./README.zh-CN.md">简体中文</a> ·
+  <a href="https://crazycodeboy.github.io/awesome-mobile-agent-skills/">Interactive Catalog</a> ·
+  <a href="#-quick-install">Quick Install</a> ·
+  <a href="#-skill-catalog">All 13 Skills</a> ·
+  <a href="#-deterministic-cli-scripts">CLI Scripts</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/crazycodeboy/awesome-mobile-agent-skills/stargazers"><img src="https://img.shields.io/github/stars/crazycodeboy/awesome-mobile-agent-skills?style=flat-square&color=38bdf8" alt="GitHub Stars"></a>
+  <a href="https://github.com/crazycodeboy/awesome-mobile-agent-skills/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/crazycodeboy/awesome-mobile-agent-skills/verify.yml?style=flat-square&label=tests" alt="CI Tests"></a>
+  <img src="https://img.shields.io/badge/Skills-12%20%2B%20Router-10b981?style=flat-square" alt="12 Skills + Router">
+  <img src="https://img.shields.io/badge/CLI%20Scripts-8%20Zero--Dep-0ea5e9?style=flat-square" alt="8 Zero-Dep CLI Scripts">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6366f1?style=flat-square" alt="MIT License"></a>
+</p>
+
+---
+
+## ⚡ Quick Install
+
+Install the full mobile skill pack (or a single skill) in one command via the open Agent Skills CLI:
+
+```bash
+# Install all 12 mobile skills + smart stack router
+npx skills add crazycodeboy/awesome-mobile-agent-skills
+
+# Or install a single skill (e.g. Flutter Dependency Doctor or Store Preflight)
+npx skills add crazycodeboy/awesome-mobile-agent-skills --skill flutter-dep-doctor
+npx skills add crazycodeboy/awesome-mobile-agent-skills --skill app-store-release-preflight
+```
+
+<details>
+<summary><strong>Alternative install methods (Claude Code Plugin, Codex, Cursor, Manual)</strong></summary>
+
+- **Claude Code Plugin Marketplace**:
+  ```bash
+  /plugin marketplace add crazycodeboy/awesome-mobile-agent-skills
+  /plugin install mobile-agent-skills@awesome-mobile-agent-skills
+  ```
+- **Codex CLI / Cursor / Gemini CLI / Antigravity**: Copy any folder from `./skills/<skill-name>/` into your project or global skills directory (`.claude/skills/`, `.agents/skills/`, `.cursor/skills/`).
+- **Zero-install CLI usage**: Clone the repo and run any script directly with Node.js >= 20 (`npm install` is not required).
+
+</details>
+
+---
+
+## 🎯 Why This Pack? (Not Generic Prompts)
+
+Most AI coding agents guess mobile configuration from stale training data—bumping `pubspec.yaml` blindly, breaking Release builds under R8 full mode, or shipping builds that Apple rejects for missing `PrivacyInfo.xcprivacy`.
+
+Every core skill in this repo combines **senior mobile architecture guardrails** with **zero-dependency Node.js verification scripts** that inspect your actual manifests and source code before the agent edits a single line:
+
+<p align="center">
+  <img src="assets/before-after.svg" width="100%" alt="Generic Coding Agent vs Awesome Mobile Agent Skills">
+</p>
+
+- **Auto Stack Router (`mobile-skill-router`)**: Fingerprints `pubspec.yaml`, `package.json`, `build.gradle*`, `Podfile`, and `oh-package.json5` and loads only the **1–3 matching skills**—no context window bloat.
+- **Complements Official Vendor Skills**: Designed to work seamlessly alongside Google's official [`android/skills`](https://github.com/android/skills) and [`flutter/skills`](https://github.com/flutter/skills)—covering cross-platform migrations, legacy audits, R8/signing triage, RN New Architecture, HarmonyOS, mobile AI security, and App Store/Play preflight.
+- **Zero Dependencies & CI-Verified**: Every script runs on plain Node.js >= 20 and is verified by automated fixture tests (`npm run check`).
+
+---
+
+## 🧰 Skill Catalog
+
+| Stack | Skill | What It Solves Automatically | Deterministic Script / Assets |
+| :--- | :--- | :--- | :--- |
+| **Core** | [`mobile-skill-router`](skills/mobile-skill-router/SKILL.md) | Fingerprints project stack & dispatches minimal 1–3 skills | `scripts/detect-stack.mjs` |
+| **Flutter** | [`flutter-dep-doctor`](skills/flutter-dep-doctor/SKILL.md) | Audits 18+ discontinued packages (`connectivity`, `moor`, `uni_links`, etc.) & Dart SDK floors | `scripts/pubcheck.mjs` + `references/` |
+| **Flutter** | [`flutter-ui-native-polish`](skills/flutter-ui-native-polish/SKILL.md) | Adaptive iOS Cupertino / Android M3 feel, dark mode surfaces, SafeArea & dynamic font overflow | `references/platform-ui-checklist.md` |
+| **Flutter** | [`flutter-perf-jank-audit`](skills/flutter-perf-jank-audit/SKILL.md) | Catches `shrinkWrap: true`, sync file I/O, uncached `Image.network` & `Opacity` `saveLayer` traps | `scripts/audit-dart-perf.mjs` |
+| **React Native** | [`rn-new-arch-migrator`](skills/rn-new-arch-migrator/SKILL.md) | Fabric / TurboModules / Bridgeless readiness, Hermes & legacy native lib checks | `scripts/check-rn-compat.mjs` + `references/` |
+| **React Native** | [`rn-native-bridge-guard`](skills/rn-native-bridge-guard/SKILL.md) | Kotlin/Swift thread safety, null `Activity` guards, one-shot `Promise` & Android 12+ splash | `references/bridge-pitfalls.md` |
+| **React Native** | [`rn-bundle-size-diet`](skills/rn-bundle-size-diet/SKILL.md) | Finds oversized images/fonts, SHA-256 duplicate assets & missing R8/shrinkResources flags | `scripts/audit-rn-assets.mjs` |
+| **Android** | [`android-gradle-r8-guard`](skills/android-gradle-r8-guard/SKILL.md) | Prevents AGP 8+ R8 full-mode crashes (Gson/Retrofit), `jcenter()`, `android.support` & missing `namespace` | `scripts/check-proguard.mjs` + `references/` |
+| **iOS** | [`ios-signing-xcode-doctor`](skills/ios-signing-xcode-doctor/SKILL.md) | Signing/Provisioning triage, CocoaPods vs SPM conflicts & Apple `PrivacyInfo.xcprivacy` (ITMS-91053) | `scripts/check-privacy-manifest.mjs` |
+| **Testing** | [`mobile-device-test-harness`](skills/mobile-device-test-harness/SKILL.md) | Build → launch → `adb`/`simctl` screenshot → crash-log audit loop on emulators/simulators | `references/device-commands.md` |
+| **Release** | [`app-store-release-preflight`](skills/app-store-release-preflight/SKILL.md) | Catches `debuggable`, cleartext HTTP, low `targetSdk`, weak `Info.plist` prompts & hardcoded secrets | `scripts/preflight-scan.mjs` + `references/` |
+| **Mobile AI** | [`mobile-ai-sdk-integrator`](skills/mobile-ai-sdk-integrator/SKILL.md) | Backend token proxy (zero keys in binary), smooth SSE streaming UI, cancellation & HITL tool cards | `references/mobile-ai-architecture.md` |
+| **HarmonyOS** | [`harmonyos-porting-guide`](skills/harmonyos-porting-guide/SKILL.md) | Porting Flutter/Android/RN apps to HarmonyOS NEXT: plugin audits, `module.json5` & staged verification | `references/harmonyos-mapping.md` |
+
+---
+
+## 🛠️ Deterministic CLI Scripts
+
+Your agent invokes these automatically—or you can run them directly in CI or locally (Node.js >= 20, zero `npm install`):
+
+```bash
+# Detect mobile stack & minimal recommended skills
+node skills/mobile-skill-router/scripts/detect-stack.mjs /path/to/app
+
+# Audit Flutter pubspec.yaml for discontinued packages & null-safety floor
+node skills/flutter-dep-doctor/scripts/pubcheck.mjs /path/to/flutter-app
+
+# Scan Flutter lib/ for jank & OOM anti-patterns
+node skills/flutter-perf-jank-audit/scripts/audit-dart-perf.mjs /path/to/flutter-app
+
+# Check React Native New Architecture readiness
+node skills/rn-new-arch-migrator/scripts/check-rn-compat.mjs /path/to/rn-app
+
+# Audit oversized / duplicate mobile assets & Gradle shrink settings
+node skills/rn-bundle-size-diet/scripts/audit-rn-assets.mjs /path/to/rn-app
+
+# Check Android Gradle / AGP 8 / R8 ProGuard hazards
+node skills/android-gradle-r8-guard/scripts/check-proguard.mjs /path/to/android-app
+
+# Scan iOS sources for Apple Required Reason APIs vs PrivacyInfo.xcprivacy
+node skills/ios-signing-xcode-doctor/scripts/check-privacy-manifest.mjs /path/to/ios-app
+
+# Run full App Store & Google Play release preflight
+node skills/app-store-release-preflight/scripts/preflight-scan.mjs /path/to/app
+```
+
+Append `--json` to any script for structured CI/agent consumption. See [benchmarks/real-project-evals.md](benchmarks/real-project-evals.md) for the full automated test suite.
+
+---
+
+## 🤖 Agent Compatibility
+
+| Agent / IDE | Installation & Support |
+| :--- | :--- |
+| **Claude Code** | `npx skills add` or `/plugin marketplace add` (`.claude-plugin/` included) |
+| **OpenAI Codex CLI** | `npx skills add` or `.codex-plugin/plugin.json` |
+| **Cursor** | `npx skills add` or `.cursor-plugin/plugin.json` |
+| **Gemini CLI / Antigravity / OpenCode** | Native `SKILL.md` progressive disclosure + `llms.txt` |
+
+---
+
+## 🤝 Contributing & License
+
+Contributions of real-world mobile engineering skills, updated toolchain rules, and deterministic checks are welcome! Read [CONTRIBUTING.md](CONTRIBUTING.md) and run `npm run check` before submitting a PR.
+
+Maintained by [@crazycodeboy](https://github.com/crazycodeboy) · Built at [GeekAILab](https://www.geekailab.com) · Released under the [MIT License](LICENSE).

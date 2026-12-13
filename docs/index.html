@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Awesome Mobile Agent Skills · Interactive Catalog</title>
+  <meta name="description" content="Production Agent Skills, smart stack router, and zero-dependency deterministic audit scripts for Flutter, React Native, Android, iOS, and HarmonyOS." />
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #182234;
+      --border: #1f2d45;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --emerald: #34d399;
+      --purple: #c084fc;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(56,189,248,.12), transparent 35%),
+                  radial-gradient(circle at 85% 20%, rgba(52,211,153,.10), transparent 35%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 72px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 28px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
+    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--emerald)); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 10px; font-size: 0.88rem; cursor: pointer; font-weight: 600;
+      transition: border-color .15s, transform .15s;
+    }
+    .btn:hover { border-color: var(--accent); text-decoration: none; }
+    .btn.primary { background: linear-gradient(135deg, #0284c7, #059669); border-color: transparent; color: #fff; }
+    .hero {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 32px 28px; margin-bottom: 24px;
+    }
+    .hero h1 {
+      margin: 0 0 10px; font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.15;
+      background: linear-gradient(90deg, var(--accent), var(--emerald));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { margin: 0 0 20px; color: var(--muted); max-width: 760px; font-size: 1.02rem; }
+    .cmd-box {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      background: #020617; border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92rem;
+    }
+    .cmd-text { color: #e2e8f0; word-break: break-all; }
+    .cmd-text .prompt { color: var(--emerald); margin-right: 8px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .search {
+      flex: 1 1 260px; background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 0.95rem;
+    }
+    .search:focus { outline: none; border-color: var(--accent); }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 7px 13px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .pill.active { background: #0f293a; color: #bae6fd; border-color: #0284c7; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; display: flex; flex-direction: column; gap: 12px;
+      transition: border-color .15s, transform .15s;
+    }
+    .card:hover { border-color: #334155; transform: translateY(-2px); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .skill-name { font-family: ui-monospace, Menlo, monospace; font-weight: 700; font-size: 1rem; color: var(--text); }
+    .badge {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+      text-transform: uppercase; letter-spacing: .03em; background: var(--surface-2); color: var(--accent);
+      white-space: nowrap;
+    }
+    .badge.script { background: rgba(52,211,153,.14); color: var(--emerald); }
+    .card-desc { color: var(--muted); font-size: 0.9rem; flex: 1; margin: 0; }
+    .card-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.82rem; }
+    .copy-mini {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 5px 10px; font-size: 0.78rem; cursor: pointer; font-weight: 600;
+    }
+    .copy-mini:hover { border-color: var(--emerald); color: var(--emerald); }
+    .zh-banner {
+      margin-top: 32px; background: linear-gradient(135deg, rgba(14,165,233,.12), rgba(16,185,129,.12));
+      border: 1px solid #1e3a5f; border-radius: 14px; padding: 20px 24px;
+      display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .zh-banner.visible { display: flex; }
+    footer { margin-top: 44px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="brand-dot"></span><span>Awesome Mobile Agent Skills</span></div>
+      <div class="nav-actions">
+        <button id="langBtn" class="btn" type="button">简体中文</button>
+        <a class="btn primary" href="https://github.com/crazycodeboy/awesome-mobile-agent-skills" target="_blank" rel="noopener">★ Star on GitHub</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 id="heroTitle">Production Mobile Skills for AI Coding Agents</h1>
+      <p id="heroSub">12 battle-tested engineering skills + auto stack router + 8 zero-dependency deterministic Node.js audit scripts for Flutter, React Native, Android, iOS, and HarmonyOS.</p>
+      <div class="cmd-box">
+        <span class="cmd-text"><span class="prompt">$</span><span id="installAll">npx skills add crazycodeboy/awesome-mobile-agent-skills</span></span>
+        <button id="copyAllBtn" class="btn" type="button">Copy Install Command</button>
+      </div>
+    </section>
+
+    <div class="controls">
+      <input id="searchInput" class="search" type="search" placeholder="Search skills, scripts, Flutter, R8, PrivacyInfo..." />
+      <div id="stackPills" class="pills"></div>
+    </div>
+
+    <main id="grid" class="grid"></main>
+
+    <section id="zhBanner" class="zh-banner">
+      <div>
+        <strong>GeekAILab · 移动端 × AI 工程进阶实战</strong>
+        <p style="margin:6px 0 0;color:#cbd5e1;font-size:0.9rem;">获取每个 Skill 背后的真机排坑录屏、移动端接入流式 Agent / MCP 工程课程与中文开发者交流社群。</p>
+      </div>
+      <a class="btn primary" href="https://www.geekailab.com" target="_blank" rel="noopener">访问 GeekAILab 官网 →</a>
+    </section>
+
+    <footer>
+      Maintained by <a href="https://github.com/crazycodeboy">@crazycodeboy</a> · <a href="https://www.geekailab.com">GeekAILab</a> · MIT License ·
+      <a href="https://github.com/crazycodeboy/awesome-mobile-agent-skills/blob/main/llms.txt">llms.txt</a>
+    </footer>
+  </div>
+
+  <script>
+    const REPO_URL = "https://github.com/crazycodeboy/awesome-mobile-agent-skills/blob/main/";
+    let catalog = null;
+    let lang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
+    let activeStack = "all";
+
+    const STACKS = [
+      { id: "all", en: "All", zh: "全部" },
+      { id: "flutter", en: "Flutter", zh: "Flutter" },
+      { id: "react-native", en: "React Native", zh: "React Native" },
+      { id: "android", en: "Android", zh: "Android" },
+      { id: "ios", en: "iOS", zh: "iOS" },
+      { id: "harmonyos", en: "HarmonyOS", zh: "鸿蒙" },
+      { id: "cross-platform", en: "Router / Release / AI", zh: "路由 / 上架 / AI" },
+    ];
+
+    function copyText(text, btn, doneLabel) {
+      navigator.clipboard?.writeText(text).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = doneLabel;
+        setTimeout(() => { btn.textContent = prev; }, 1400);
+      });
+    }
+
+    function render() {
+      if (!catalog) return;
+      const isZh = lang === "zh";
+      document.getElementById("langBtn").textContent = isZh ? "English" : "简体中文";
+      document.getElementById("heroTitle").textContent = isZh
+        ? "面向 AI 编程智能体的生产级移动端 Skills"
+        : "Production Mobile Skills for AI Coding Agents";
+      document.getElementById("heroSub").textContent = isZh
+        ? `${catalog.totalSkills} 个工程 Skill（含自动路由）+ ${catalog.totalScripts} 个零依赖确定性检测脚本，覆盖 Flutter、React Native、Android、iOS、鸿蒙与双商店提审预检。`
+        : `${catalog.totalSkills} production skills (with auto router) + ${catalog.totalScripts} zero-dependency deterministic audit scripts across Flutter, React Native, Android, iOS, and HarmonyOS.`;
+      document.getElementById("copyAllBtn").textContent = isZh ? "复制一键安装命令" : "Copy Install Command";
+      document.getElementById("searchInput").placeholder = isZh
+        ? "搜索技能、脚本、Flutter、R8、隐私清单..."
+        : "Search skills, scripts, Flutter, R8, PrivacyInfo...";
+      document.getElementById("zhBanner").classList.toggle("visible", isZh);
+
+      const pillsEl = document.getElementById("stackPills");
+      pillsEl.innerHTML = "";
+      for (const s of STACKS) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pill" + (activeStack === s.id ? " active" : "");
+        b.textContent = isZh ? s.zh : s.en;
+        b.onclick = () => { activeStack = s.id; render(); };
+        pillsEl.appendChild(b);
+      }
+
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = catalog.skills.filter((sk) => {
+        if (activeStack !== "all" && sk.stack !== activeStack) return false;
+        if (!q) return true;
+        return (sk.name + " " + sk.description + " " + sk.titleZh + " " + sk.summaryZh + " " + sk.scripts.join(" ")).toLowerCase().includes(q);
+      });
+
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+      for (const sk of filtered) {
+        const card = document.createElement("article");
+        card.className = "card";
+        const hasScript = sk.scripts.length > 0;
+        const scriptName = hasScript ? sk.scripts[0].split("/").pop() : "";
+        card.innerHTML = `
+          <div class="card-top">
+            <div>
+              <div class="skill-name">${sk.name}</div>
+              ${isZh ? `<div style="font-size:0.84rem;color:#cbd5e1;margin-top:2px;font-weight:600;">${sk.titleZh}</div>` : ""}
+            </div>
+            <span class="badge">${sk.stack}</span>
+          </div>
+          <p class="card-desc">${isZh ? sk.summaryZh : sk.description}</p>
+          <div class="card-meta">
+            ${hasScript ? `<span class="badge script">CLI: ${scriptName}</span>` : ""}
+            ${sk.references.length ? `<span class="badge">${isZh ? "含参考矩阵" : "References"}</span>` : ""}
+          </div>
+          <div class="card-footer">
+            <a href="${REPO_URL}${sk.skillPath}" target="_blank" rel="noopener">${isZh ? "查看 SKILL.md →" : "Read SKILL.md →"}</a>
+            <button class="copy-mini" type="button">${isZh ? "复制安装" : "Copy CLI"}</button>
+          </div>
+        `;
+        card.querySelector(".copy-mini").onclick = (e) => copyText(sk.installCmd, e.target, isZh ? "已复制 ✓" : "Copied ✓");
+        grid.appendChild(card);
+      }
+    }
+
+    document.getElementById("langBtn").onclick = () => { lang = lang === "zh" ? "en" : "zh"; render(); };
+    document.getElementById("searchInput").oninput = render;
+    document.getElementById("copyAllBtn").onclick = (e) => {
+      if (!catalog) return;
+      copyText(catalog.installAllCmd, e.target, lang === "zh" ? "已复制 ✓" : "Copied ✓");
+    };
+
+    fetch("./catalog.json")
+      .then((r) => r.json())
+      .then((data) => { catalog = data; render(); })
+      .catch(() => { document.getElementById("grid").innerHTML = "<p>Failed to load catalog.json</p>"; });
+  </script>
+</body>
+</html>

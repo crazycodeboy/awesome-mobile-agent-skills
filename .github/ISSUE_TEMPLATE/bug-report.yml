@@ -1,0 +1,19 @@
+name: Report a Skill or Script Bug
+description: Report a false positive, false negative, or outdated API rule in a skill or verification script
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Affected Skill or Script
+      placeholder: e.g., skills/flutter-dep-doctor/scripts/pubcheck.mjs
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction & Expected Output
+      description: Share sanitized config/code snippet, toolchain version (Flutter/RN/AGP/Xcode), and expected behavior.
+    validations:
+      required: true

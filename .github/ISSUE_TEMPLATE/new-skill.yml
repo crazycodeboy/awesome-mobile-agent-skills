@@ -1,0 +1,32 @@
+name: Propose a New Mobile Skill
+description: Suggest or submit a new production mobile engineering skill (Flutter, RN, Android, iOS, HarmonyOS)
+title: "[Skill]: "
+labels: ["skill-proposal"]
+body:
+  - type: dropdown
+    id: stack
+    attributes:
+      label: Target Mobile Stack
+      options:
+        - Flutter
+        - React Native
+        - Android (Kotlin / Java)
+        - iOS (Swift / ObjC)
+        - HarmonyOS NEXT
+        - Cross-Platform / Release / Mobile AI
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Production Problem Solved
+      description: What recurring mobile engineering failure does this skill catch or prevent?
+    validations:
+      required: true
+  - type: textarea
+    id: script
+    attributes:
+      label: Deterministic Verification / Script Idea
+      description: Can this skill include a zero-dependency Node.js audit script or CLI verification loop?
+    validations:
+      required: false

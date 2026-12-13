@@ -1,0 +1,49 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Core Router",
+      "description": "Auto-detects your mobile stack (Flutter, React Native, Android, iOS, HarmonyOS) and loads only the minimal matching skills.",
+      "skills": [
+        "mobile-skill-router"
+      ]
+    },
+    {
+      "title": "Flutter Engineering",
+      "description": "Dependency audits, native-feel iOS/Android UI polish, and 60/120fps performance diagnostics.",
+      "skills": [
+        "flutter-dep-doctor",
+        "flutter-ui-native-polish",
+        "flutter-perf-jank-audit"
+      ]
+    },
+    {
+      "title": "React Native Engineering",
+      "description": "New Architecture (Fabric/TurboModules) migration checks, native bridge hardening, and bundle size reduction.",
+      "skills": [
+        "rn-new-arch-migrator",
+        "rn-native-bridge-guard",
+        "rn-bundle-size-diet"
+      ]
+    },
+    {
+      "title": "Android & iOS Native",
+      "description": "Gradle/AGP/R8 crash prevention, Xcode signing & Apple Privacy Manifest compliance, and emulator/simulator test loops.",
+      "skills": [
+        "android-gradle-r8-guard",
+        "ios-signing-xcode-doctor",
+        "mobile-device-test-harness"
+      ]
+    },
+    {
+      "title": "Release, AI Apps & Cross-Ecosystem",
+      "description": "App Store & Google Play preflight rejection checks, production mobile AI SDK integration, and HarmonyOS NEXT porting.",
+      "skills": [
+        "app-store-release-preflight",
+        "mobile-ai-sdk-integrator",
+        "harmonyos-porting-guide"
+      ]
+    }
+  ],
+  "notGrouped": "bottom"
+}

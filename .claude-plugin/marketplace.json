@@ -1,0 +1,43 @@
+{
+  "name": "awesome-mobile-agent-skills",
+  "owner": {
+    "name": "crazycodeboy",
+    "url": "https://github.com/crazycodeboy"
+  },
+  "metadata": {
+    "description": "Production-grade cross-platform mobile engineering Agent Skills with deterministic verification scripts for Flutter, React Native, Android, iOS, and HarmonyOS."
+  },
+  "plugins": [
+    {
+      "name": "mobile-agent-skills",
+      "description": "Complete bundle: smart stack router plus 12 mobile engineering skills across Flutter, React Native, Android, iOS, App Store/Play release preflight, mobile AI integration, and HarmonyOS.",
+      "category": "development",
+      "tags": [
+        "mobile",
+        "flutter",
+        "react-native",
+        "android",
+        "ios",
+        "harmonyos",
+        "agent-skills"
+      ],
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/mobile-skill-router",
+        "./skills/flutter-dep-doctor",
+        "./skills/flutter-ui-native-polish",
+        "./skills/flutter-perf-jank-audit",
+        "./skills/rn-new-arch-migrator",
+        "./skills/rn-native-bridge-guard",
+        "./skills/rn-bundle-size-diet",
+        "./skills/android-gradle-r8-guard",
+        "./skills/ios-signing-xcode-doctor",
+        "./skills/mobile-device-test-harness",
+        "./skills/app-store-release-preflight",
+        "./skills/mobile-ai-sdk-integrator",
+        "./skills/harmonyos-porting-guide"
+      ]
+    }
+  ]
+}

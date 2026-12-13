@@ -1,0 +1,23 @@
+{
+  "name": "mobile-agent-skills",
+  "displayName": "Awesome Mobile Agent Skills",
+  "version": "1.0.0",
+  "description": "Production-grade Agent Skills and verification scripts for Flutter, React Native, Android, iOS, and HarmonyOS.",
+  "author": {
+    "name": "CrazyCodeBoy",
+    "url": "https://www.geekailab.com"
+  },
+  "homepage": "https://skills.geekailab.com",
+  "repository": "https://github.com/crazycodeboy/awesome-mobile-agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "mobile",
+    "flutter",
+    "react-native",
+    "android",
+    "ios",
+    "cursor",
+    "skills"
+  ],
+  "skills": "./skills/"
+}
