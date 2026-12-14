@@ -2,6 +2,14 @@
 
 All notable changes to **Awesome Mobile Agent Skills** will be documented in this file.
 
+## [1.1.0] - 2026-12-14
+
+### Added
+- **Unified Zero-Dependency Auditor (`scripts/audit-all.mjs`)**: One command (`node scripts/audit-all.mjs <dir>`) that auto-detects Flutter / React Native / Android / iOS stacks and chains every matching auditor with `--json` and `--strict` CI gate support.
+- **Real-World Open-Source Benchmarks (`benchmarks/real-project-evals.md`)**: Reproducible audit results verified against `crazycodeboy/TakePhoto` (`v4.1.0` vs `v5.0.0`), `crazycodeboy/GitHubPopular`, and `roughike/inKino/mobile`.
+- **Verified `npx skills add` Compatibility**: End-to-end tested discovery and copy-install across both `crazycodeboy/awesome-mobile-agent-skills` and the native 301 redirect alias `crazycodeboy/mobile-agent-skills`.
+- **Interactive Web Catalog on Custom Domain**: Live at `https://skills.geekailab.com` with enforced HTTPS.
+
 ## [1.0.0] - 2026-12-14
 
 ### Added

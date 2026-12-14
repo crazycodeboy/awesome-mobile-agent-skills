@@ -1,6 +1,6 @@
 {
   "name": "awesome-mobile-agent-skills",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Production-grade Agent Skills, smart stack router, and deterministic verification scripts for Flutter, React Native, Android, iOS, and HarmonyOS.",
@@ -16,6 +16,7 @@
   "scripts": {
     "validate": "node scripts/validate-skills.mjs",
     "build:docs": "node scripts/build-catalog.mjs",
+    "audit": "node scripts/audit-all.mjs",
     "test": "node --test tests/verify.mjs",
     "check": "node scripts/validate-skills.mjs && node --test tests/verify.mjs"
   }

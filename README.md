@@ -93,9 +93,19 @@ Every core skill in this repo combines **senior mobile architecture guardrails**
 
 ---
 
-## 🛠️ Deterministic CLI Scripts
+## 🛠️ Deterministic CLI Scripts (Zero `npm install`)
 
-Your agent invokes these automatically—or you can run them directly in CI or locally (Node.js >= 20, zero `npm install`):
+Run the **unified auto-router auditor** on any mobile project with a single command (auto-detects Flutter / RN / Android / iOS and chains every matching auditor; add `--strict` for CI failure gates or `--json` for agents):
+
+```bash
+# One-command full audit (auto-detects stack & runs all matching checks)
+node scripts/audit-all.mjs /path/to/your-app
+
+# CI gate mode (exits 1 on any HIGH/FAIL finding)
+node scripts/audit-all.mjs /path/to/your-app --strict
+```
+
+Or run any individual auditor directly:
 
 ```bash
 # Detect mobile stack & minimal recommended skills
@@ -123,7 +133,18 @@ node skills/ios-signing-xcode-doctor/scripts/check-privacy-manifest.mjs /path/to
 node skills/app-store-release-preflight/scripts/preflight-scan.mjs /path/to/app
 ```
 
-Append `--json` to any script for structured CI/agent consumption. See [benchmarks/real-project-evals.md](benchmarks/real-project-evals.md) for the full automated test suite.
+---
+
+## 🔬 Verified on Real Open-Source Mobile Repos
+
+Reproducible results from running `node scripts/audit-all.mjs` on real public repositories (zero false positives on modernized AndroidX builds; see [benchmarks/real-project-evals.md](benchmarks/real-project-evals.md)):
+
+| Real Public Repo | Detected Stacks | Result | Key Hazards Caught Automatically |
+| :--- | :--- | :--- | :--- |
+| [`TakePhoto` @ `v4.1.0`](https://github.com/crazycodeboy/TakePhoto/tree/v4.1.0) *(legacy)* | `android` | **4 HIGH · 2 MED** | `jcenter()`, removed `compile` DSL, missing AGP 8 `namespace`, `targetSdk=26/27` |
+| [`TakePhoto` @ `v5.0.0`](https://github.com/crazycodeboy/TakePhoto) *(AndroidX)* | `android` | **0 findings (PASS)** | Clean pass — zero false positives |
+| [`GitHubPopular`](https://github.com/crazycodeboy/GitHubPopular) *(classic RN)* | `react-native`, `android`, `ios` | **6 HIGH · 13 WARN · 1 LOW** | `RN 0.32 < 0.76`, empty `NSLocationWhenInUseUsageDescription`, hardcoded `localhost`, 6 duplicate asset groups, `targetSdk=23` |
+| [`roughike/inKino`](https://github.com/roughike/inKino/tree/master/mobile) *(classic Flutter)* | `flutter`, `android`, `ios` | **4 HIGH · 1 WARN · 1 LOW** | Production `shrinkWrap: true` (`event_gallery_grid.dart:48`), `com.android.support`, `jcenter()`, `targetSdk=27` |
 
 ---
 

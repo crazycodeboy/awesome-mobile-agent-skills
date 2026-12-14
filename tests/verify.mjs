@@ -15,6 +15,7 @@ import { auditRnAssets } from "../skills/rn-bundle-size-diet/scripts/audit-rn-as
 import { auditAndroidGradleAndR8 } from "../skills/android-gradle-r8-guard/scripts/check-proguard.mjs";
 import { auditIosPrivacyManifest } from "../skills/ios-signing-xcode-doctor/scripts/check-privacy-manifest.mjs";
 import { runReleasePreflight } from "../skills/app-store-release-preflight/scripts/preflight-scan.mjs";
+import { runUnifiedAudit } from "../scripts/audit-all.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -255,6 +256,29 @@ test("app-store-release-preflight catches debuggable, low targetSdk, weak Info.p
     assert.ok(rules.has("ios-weak-usage-description"));
     assert.ok(rules.has("hardcoded-client-secret"));
     assert.ok(rules.has("localhost-endpoint"));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("scripts/audit-all.mjs chains stack detection and all matching auditors cleanly", () => {
+  const dir = makeTempProject({
+    "pubspec.yaml": "name: demo\nenvironment:\n  sdk: '>=2.7.0 <3.0.0'\ndependencies:\n  flutter:\n    sdk: flutter\n  connectivity: ^3.0.0\n",
+    "lib/main.dart": "void f() { ListView(shrinkWrap: true); }\n",
+    "android/app/build.gradle": "apply plugin: 'com.android.application'\nandroid { defaultConfig { targetSdk 33 } }\n",
+  });
+
+  try {
+    const res = runUnifiedAudit(dir);
+    const stacks = res.detectedStacks.map((s) => s.name);
+    assert.ok(stacks.includes("flutter"));
+    assert.ok(stacks.includes("android"));
+    assert.equal(res.summary.auditorsRun, 4);
+    assert.ok(res.summary.highOrFail >= 3);
+    assert.ok(res.reports.flutterDeps.deprecatedCount === 1);
+    assert.ok(res.reports.flutterPerf.totalFindings >= 1);
+    assert.ok(res.reports.androidGradleR8.totalFindings >= 1);
+    assert.equal(res.reports.releasePreflight.status, "FAIL");
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

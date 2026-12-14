@@ -93,7 +93,19 @@ npx skills add crazycodeboy/awesome-mobile-agent-skills --skill app-store-releas
 
 ---
 
-## 🛠️ 直接运行本地检测脚本（也可接入 CI）
+## 🛠️ 一行命令运行本地检测脚本（可直接接入 CI）
+
+使用新增的**统一总控脚本**，自动识别项目技术栈并串联全部匹配审计器（加 `--strict` 可在发现高危项时直接以非零退出码拦截 CI，加 `--json` 输出结构化 JSON）：
+
+```bash
+# 一键全量体检（自动识别 Flutter / RN / Android / iOS 并串联全部检查）
+node scripts/audit-all.mjs /path/to/your-app
+
+# CI 门禁模式（存在 HIGH/FAIL 项即拦截）
+node scripts/audit-all.mjs /path/to/your-app --strict
+```
+
+也可以单独运行任意单项脚本：
 
 ```bash
 # 1. 自动识别移动端技术栈与推荐 Skill
@@ -106,7 +118,18 @@ node skills/flutter-dep-doctor/scripts/pubcheck.mjs /path/to/flutter-app
 node skills/app-store-release-preflight/scripts/preflight-scan.mjs /path/to/your-app
 ```
 
-任意脚本加上 `--json` 即可输出结构化 JSON，方便直接接入 GitHub Actions 或你的自定义 Agent 工作流。查看 [benchmarks/real-project-evals.md](benchmarks/real-project-evals.md) 了解完整测试覆盖。
+---
+
+## 🔬 真实开源移动端项目实测战报
+
+以下是使用 `node scripts/audit-all.mjs` 直接在真实公开仓库上跑出的可复现结果（详见 [benchmarks/real-project-evals.md](benchmarks/real-project-evals.md)）：
+
+| 真实公开仓库 | 自动识别栈 | 审计结果 | 自动抓出的核心问题 |
+| :--- | :--- | :--- | :--- |
+| [`TakePhoto` @ `v4.1.0`](https://github.com/crazycodeboy/TakePhoto/tree/v4.1.0)（旧版 Android） | `android` | **4 高危 · 2 中危** | `jcenter()`、废弃 `compile` DSL、缺失 AGP 8 `namespace`、`targetSdk=26/27` |
+| [`TakePhoto` @ `v5.0.0`](https://github.com/crazycodeboy/TakePhoto)（现代 AndroidX） | `android` | **0 告警（PASS）** | 升级完成后全绿通过，零误报 |
+| [`GitHubPopular`](https://github.com/crazycodeboy/GitHubPopular)（经典 RN） | `react-native`, `android`, `ios` | **6 高危 · 13 警告 · 1 提示** | RN 0.32 低于新架构基线、空 `NSLocationWhenInUseUsageDescription`、硬编码 `localhost`、6 组重复静态资源、`targetSdk=23` |
+| [`roughike/inKino`](https://github.com/roughike/inKino/tree/master/mobile)（经典 Flutter） | `flutter`, `android`, `ios` | **4 高危 · 1 警告 · 1 提示** | 生产代码 `shrinkWrap: true`（`event_gallery_grid.dart:48`）、`com.android.support`、`jcenter()`、`targetSdk=27` |
 
 ---
 

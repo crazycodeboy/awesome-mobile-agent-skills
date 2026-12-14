@@ -111,8 +111,8 @@ export function buildCatalog(rootDir = ROOT) {
   const catalog = {
     name: "awesome-mobile-agent-skills",
     repo: "crazycodeboy/awesome-mobile-agent-skills",
-    version: "1.0.0",
-    generatedAt: "2026-12-13",
+    version: "1.1.0",
+    generatedAt: "2026-12-14",
     totalSkills: items.length,
     totalScripts: items.reduce((acc, i) => acc + i.scripts.length, 0),
     installAllCmd: "npx skills add crazycodeboy/awesome-mobile-agent-skills",
