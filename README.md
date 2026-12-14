@@ -13,7 +13,7 @@
 <p align="center">
   <strong>English</strong> ·
   <a href="./README.zh-CN.md">简体中文</a> ·
-  <a href="https://crazycodeboy.github.io/awesome-mobile-agent-skills/">Interactive Catalog</a> ·
+  <a href="https://skills.geekailab.com">Interactive Catalog</a> ·
   <a href="#-quick-install">Quick Install</a> ·
   <a href="#-skill-catalog">All 13 Skills</a> ·
   <a href="#-deterministic-cli-scripts">CLI Scripts</a>

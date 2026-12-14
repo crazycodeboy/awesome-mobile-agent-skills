@@ -13,7 +13,7 @@
 <p align="center">
   <a href="./README.md">English</a> ·
   <strong>简体中文</strong> ·
-  <a href="https://crazycodeboy.github.io/awesome-mobile-agent-skills/">在线目录站</a> ·
+  <a href="https://skills.geekailab.com">在线目录站</a> ·
   <a href="#-10-秒一键安装">一键安装</a> ·
   <a href="#-全部-13-个工程-skill">全部 Skill</a> ·
   <a href="#-geekailab-进阶学习与交流社群">GeekAILab 社群与课程</a>
