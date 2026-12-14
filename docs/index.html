@@ -115,7 +115,7 @@
 
     <section class="hero">
       <h1 id="heroTitle">Production Mobile Skills for AI Coding Agents</h1>
-      <p id="heroSub">12 battle-tested engineering skills + auto stack router + 8 zero-dependency deterministic Node.js audit scripts for Flutter, React Native, Android, iOS, and HarmonyOS.</p>
+      <p id="heroSub">12 focused mobile engineering skills + auto stack router + 8 zero-dependency deterministic Node.js audit scripts for Flutter, React Native, Android, iOS, and HarmonyOS.</p>
       <div class="cmd-box">
         <span class="cmd-text"><span class="prompt">$</span><span id="installAll">npx skills add crazycodeboy/awesome-mobile-agent-skills</span></span>
         <button id="copyAllBtn" class="btn" type="button">Copy Install Command</button>
@@ -131,10 +131,13 @@
 
     <section id="zhBanner" class="zh-banner">
       <div>
-        <strong>GeekAILab · 移动端 × AI 工程进阶实战</strong>
-        <p style="margin:6px 0 0;color:#cbd5e1;font-size:0.9rem;">获取每个 Skill 背后的真机排坑录屏、移动端接入流式 Agent / MCP 工程课程与中文开发者交流社群。</p>
+        <strong>GeekAILab · 移动端架构与开源实践</strong>
+        <p style="margin:6px 0 0;color:#cbd5e1;font-size:0.9rem;">浏览 @crazycodeboy 在 Flutter、React Native 与 Android 方向的开源沉淀、技术文章与现有实战体系；遇到新的移动端 AI 排坑需求也欢迎直接提 Issue 共建。</p>
       </div>
-      <a class="btn primary" href="https://www.geekailab.com" target="_blank" rel="noopener">访问 GeekAILab 官网 →</a>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn primary" href="https://www.geekailab.com" target="_blank" rel="noopener">访问 GeekAILab 官网 →</a>
+        <a class="btn" href="https://github.com/crazycodeboy/awesome-mobile-agent-skills/issues/new/choose" target="_blank" rel="noopener">提交新 Skill 需求</a>
+      </div>
     </section>
 
     <footer>
@@ -160,11 +163,26 @@
     ];
 
     function copyText(text, btn, doneLabel) {
-      navigator.clipboard?.writeText(text).then(() => {
+      const finish = () => {
         const prev = btn.textContent;
         btn.textContent = doneLabel;
         setTimeout(() => { btn.textContent = prev; }, 1400);
-      });
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(finish).catch(() => fallbackCopy(text, finish));
+      } else {
+        fallbackCopy(text, finish);
+      }
+    }
+
+    function fallbackCopy(text, onDone) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); onDone(); } finally { document.body.removeChild(ta); }
     }
 
     function render() {

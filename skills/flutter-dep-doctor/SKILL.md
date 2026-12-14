@@ -17,10 +17,10 @@ Prevents blind `flutter pub upgrade --major-versions` disasters when taking over
 
 ## Step 1: Run Deterministic Pubspec Audit
 
-Before touching `pubspec.yaml` or suggesting packages, run the local checker:
+Before touching `pubspec.yaml` or suggesting packages, run the local checker in this skill's `scripts/` directory (e.g., `<skill-dir>/scripts/pubcheck.mjs`, or `skills/flutter-dep-doctor/scripts/pubcheck.mjs` from a repo checkout):
 
 ```bash
-node skills/flutter-dep-doctor/scripts/pubcheck.mjs path/to/pubspec.yaml
+node <skill-dir>/scripts/pubcheck.mjs path/to/pubspec.yaml
 ```
 
 This flags:

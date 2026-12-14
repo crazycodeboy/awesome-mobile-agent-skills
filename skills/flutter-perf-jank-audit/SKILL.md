@@ -16,8 +16,10 @@ Finds concrete frame-drop and memory-bloat causes in Dart code before reaching f
 
 ## Step 1: Run Static Dart Performance Scanner
 
+Run the static scanner in this skill's `scripts/` directory (e.g., `<skill-dir>/scripts/audit-dart-perf.mjs`, or `skills/flutter-perf-jank-audit/scripts/audit-dart-perf.mjs` from a repo checkout):
+
 ```bash
-node skills/flutter-perf-jank-audit/scripts/audit-dart-perf.mjs path/to/flutter-project
+node <skill-dir>/scripts/audit-dart-perf.mjs path/to/flutter-project
 ```
 
 The scanner flags high-signal anti-patterns across `lib/**/*.dart`:

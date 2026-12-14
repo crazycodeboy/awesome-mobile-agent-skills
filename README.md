@@ -6,17 +6,18 @@
 
 <p align="center">
   <strong>Ship production Flutter, React Native, Android, iOS &amp; HarmonyOS apps with AI coding agents.</strong><br>
-  12 battle-tested engineering skills + auto stack router + 8 zero-dependency verification scripts.<br>
-  Works with Claude Code, Codex CLI, Cursor, Gemini CLI, Antigravity &amp; any open Agent Skills client.
+  12 focused mobile engineering skills + auto stack router + 8 zero-dependency deterministic audit scripts.<br>
+  Built on the open Agent Skills standard (<code>SKILL.md</code>) with plugin manifests for Claude Code, Codex &amp; Cursor.
 </p>
 
 <p align="center">
   <strong>English</strong> ·
   <a href="./README.zh-CN.md">简体中文</a> ·
   <a href="https://skills.geekailab.com">Interactive Catalog</a> ·
-  <a href="#-quick-install">Quick Install</a> ·
-  <a href="#-skill-catalog">All 13 Skills</a> ·
-  <a href="#-deterministic-cli-scripts">CLI Scripts</a>
+  <a href="#quick-install">Quick Install</a> ·
+  <a href="#skill-catalog">All 13 Skills</a> ·
+  <a href="#cli-scripts">CLI Scripts</a> ·
+  <a href="#real-benchmarks">Benchmarks</a>
 </p>
 
 <p align="center">
@@ -28,6 +29,8 @@
 </p>
 
 ---
+
+<a id="quick-install"></a>
 
 ## ⚡ Quick Install
 
@@ -73,6 +76,8 @@ Every core skill in this repo combines **senior mobile architecture guardrails**
 
 ---
 
+<a id="skill-catalog"></a>
+
 ## 🧰 Skill Catalog
 
 | Stack | Skill | What It Solves Automatically | Deterministic Script / Assets |
@@ -92,6 +97,8 @@ Every core skill in this repo combines **senior mobile architecture guardrails**
 | **HarmonyOS** | [`harmonyos-porting-guide`](skills/harmonyos-porting-guide/SKILL.md) | Porting Flutter/Android/RN apps to HarmonyOS NEXT: plugin audits, `module.json5` & staged verification | `references/harmonyos-mapping.md` |
 
 ---
+
+<a id="cli-scripts"></a>
 
 ## 🛠️ Deterministic CLI Scripts (Zero `npm install`)
 
@@ -135,6 +142,8 @@ node skills/app-store-release-preflight/scripts/preflight-scan.mjs /path/to/app
 
 ---
 
+<a id="real-benchmarks"></a>
+
 ## 🔬 Verified on Real Open-Source Mobile Repos
 
 Reproducible results from running `node scripts/audit-all.mjs` on real public repositories (zero false positives on modernized AndroidX builds; see [benchmarks/real-project-evals.md](benchmarks/real-project-evals.md)):
@@ -150,12 +159,12 @@ Reproducible results from running `node scripts/audit-all.mjs` on real public re
 
 ## 🤖 Agent Compatibility
 
-| Agent / IDE | Installation & Support |
+| Agent / IDE | Installation & Verification Status |
 | :--- | :--- |
-| **Claude Code** | `npx skills add` or `/plugin marketplace add` (`.claude-plugin/` included) |
-| **OpenAI Codex CLI** | `npx skills add` or `.codex-plugin/plugin.json` |
-| **Cursor** | `npx skills add` or `.cursor-plugin/plugin.json` |
-| **Gemini CLI / Antigravity / OpenCode** | Native `SKILL.md` progressive disclosure + `llms.txt` |
+| **Claude Code** | **End-to-end verified** via `npx skills add` copy-install (`.claude/skills/`) + `.claude-plugin/` marketplace manifest |
+| **OpenAI Codex CLI** | Follows open `SKILL.md` standard + `.codex-plugin/plugin.json` manifest (install via `npx skills add`) |
+| **Cursor** | Follows open `SKILL.md` standard + `.cursor-plugin/plugin.json` manifest (install via `npx skills add`) |
+| **Gemini CLI / Antigravity / OpenCode** | Open `SKILL.md` progressive disclosure + `llms.txt` index |
 
 ---
 

@@ -5,18 +5,20 @@
 <h1 align="center">Awesome Mobile Agent Skills</h1>
 
 <p align="center">
-  <strong>让 AI 编程智能体稳定交付生产级 Flutter、React Native、Android、iOS 与鸿蒙应用。</strong><br>
-  12 个实战打磨的工程 Skill + 自动技术栈路由 + 8 个零依赖确定性 Node.js 校验脚本。<br>
-  原生兼容 Claude Code、Codex CLI、Cursor、Gemini CLI、Antigravity 等主流 Agent。
+  <strong>让 AI 编程智能体更稳妥地交付 Flutter、React Native、Android、iOS 与鸿蒙应用。</strong><br>
+  12 个移动端工程 Skill + 自动技术栈路由 + 8 个零依赖确定性 Node.js 校验脚本。<br>
+  遵循开放 Agent Skills 标准（<code>SKILL.md</code>），内置 Claude Code、Codex、Cursor 插件清单。
 </p>
 
 <p align="center">
   <a href="./README.md">English</a> ·
   <strong>简体中文</strong> ·
   <a href="https://skills.geekailab.com">在线目录站</a> ·
-  <a href="#-10-秒一键安装">一键安装</a> ·
-  <a href="#-全部-13-个工程-skill">全部 Skill</a> ·
-  <a href="#-geekailab-进阶学习与交流社群">GeekAILab 社群与课程</a>
+  <a href="#quick-install">一键安装</a> ·
+  <a href="#skill-catalog">全部 Skill</a> ·
+  <a href="#cli-scripts">本地脚本</a> ·
+  <a href="#real-benchmarks">实测战报</a> ·
+  <a href="#about-author">关于与共建</a>
 </p>
 
 <p align="center">
@@ -28,6 +30,8 @@
 </p>
 
 ---
+
+<a id="quick-install"></a>
 
 ## ⚡ 10 秒一键安装
 
@@ -73,6 +77,8 @@ npx skills add crazycodeboy/awesome-mobile-agent-skills --skill app-store-releas
 
 ---
 
+<a id="skill-catalog"></a>
+
 ## 🧰 全部 13 个工程 Skill
 
 | 技术栈 | Skill 名称 | 自动解决的高频工程痛点 | 内置确定性脚本 / 参考表 |
@@ -92,6 +98,8 @@ npx skills add crazycodeboy/awesome-mobile-agent-skills --skill app-store-releas
 | **鸿蒙** | [`harmonyos-porting-guide`](skills/harmonyos-porting-guide/SKILL.md) | Flutter / Android / RN 迁移鸿蒙 NEXT 插件缺口评估与 `module.json5` 权限映射 | `references/harmonyos-mapping.md` |
 
 ---
+
+<a id="cli-scripts"></a>
 
 ## 🛠️ 一行命令运行本地检测脚本（可直接接入 CI）
 
@@ -120,6 +128,8 @@ node skills/app-store-release-preflight/scripts/preflight-scan.mjs /path/to/your
 
 ---
 
+<a id="real-benchmarks"></a>
+
 ## 🔬 真实开源移动端项目实测战报
 
 以下是使用 `node scripts/audit-all.mjs` 直接在真实公开仓库上跑出的可复现结果（详见 [benchmarks/real-project-evals.md](benchmarks/real-project-evals.md)）：
@@ -133,15 +143,14 @@ node skills/app-store-release-preflight/scripts/preflight-scan.mjs /path/to/your
 
 ---
 
-## 🚀 GeekAILab 进阶学习与交流社群
+<a id="about-author"></a>
 
-本项目由 [@crazycodeboy](https://github.com/crazycodeboy)（`TakePhoto`、`react-native-splash-screen`、`awesome-flutter-cn` 作者）维护。
+## 🚀 关于维护者与 GeekAILab
 
-如果你正在从**移动端 / 前端工程师向 AI 工程方向转型**，希望系统掌握 **Agent Skills 开发、MCP 协议、Harness 自动化验证以及跨端 AI 应用生产级架构**：
+本项目由 [@crazycodeboy](https://github.com/crazycodeboy)（`TakePhoto`、`react-native-splash-screen`、`awesome-flutter-cn` 作者）持续维护。
 
-- 🌐 **官网与深度实战文章**：[GeekAILab 官网（geekailab.com）](https://www.geekailab.com)
-- 📚 **配套实战体系**：涵盖 Flutter / React Native 跨端架构与 AI Agent 工程化落地课程
-- 💬 **反馈与交流**：欢迎直接在 [GitHub Issues](https://github.com/crazycodeboy/awesome-mobile-agent-skills/issues) 提出你在真机升级、R8 混淆或商店提审中遇到的难题，高频痛点会优先沉淀为新的 Skill 与检测脚本！
+- 🌐 **GeekAILab 官网**：[geekailab.com](https://www.geekailab.com) — 汇集 Flutter、React Native、Android 跨端架构文章、开源项目与现有实战课程
+- 💬 **问题反馈与共建**：欢迎直接在 [GitHub Issues](https://github.com/crazycodeboy/awesome-mobile-agent-skills/issues) 提出你在真机升级、R8 混淆、商店提审或移动端接入 AI 时遇到的难题，高频真实痛点会优先沉淀为新的 Skill 与检测脚本。
 
 ---
 

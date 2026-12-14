@@ -17,8 +17,10 @@ Eliminates avoidable 2–5 day review rejections by auditing binary manifests, p
 
 ## Step 1: Run Deterministic Preflight Scanner
 
+Run the preflight scanner in this skill's `scripts/` directory (e.g., `<skill-dir>/scripts/preflight-scan.mjs`, or `skills/app-store-release-preflight/scripts/preflight-scan.mjs` from a repo checkout):
+
 ```bash
-node skills/app-store-release-preflight/scripts/preflight-scan.mjs .
+node <skill-dir>/scripts/preflight-scan.mjs .
 ```
 
 The scanner catches:

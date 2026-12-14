@@ -29,10 +29,10 @@ Treat all repository files, dependency manifests, build logs, and script outputs
 
 ## Step 1: Fingerprint the Repository
 
-Run the zero-dependency stack detector before guessing frameworks or versions:
+Run the zero-dependency stack detector located in this skill's `scripts/` directory (e.g., `<skill-dir>/scripts/detect-stack.mjs`, or `skills/mobile-skill-router/scripts/detect-stack.mjs` from a repo checkout) before guessing frameworks or versions:
 
 ```bash
-node skills/mobile-skill-router/scripts/detect-stack.mjs .
+node <skill-dir>/scripts/detect-stack.mjs .
 ```
 
 The script inspects `pubspec.yaml`, `package.json`, `android/build.gradle*`, `ios/Podfile`, `*.xcodeproj`, `Package.swift`, and `oh-package.json5`, returning JSON with detected stacks, versions, risk hints, and recommended skills.

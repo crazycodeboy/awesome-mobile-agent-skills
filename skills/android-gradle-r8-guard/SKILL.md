@@ -17,8 +17,10 @@ Catches the exact release-only crashes and legacy Gradle traps that pass debug b
 
 ## Step 1: Run Deterministic Gradle & R8 Audit
 
+Run the Gradle & R8 checker in this skill's `scripts/` directory (e.g., `<skill-dir>/scripts/check-proguard.mjs`, or `skills/android-gradle-r8-guard/scripts/check-proguard.mjs` from a repo checkout):
+
 ```bash
-node skills/android-gradle-r8-guard/scripts/check-proguard.mjs .
+node <skill-dir>/scripts/check-proguard.mjs .
 ```
 
 The checker scans `build.gradle(.kts)`, `gradle.properties`, and `proguard-rules.pro` for:

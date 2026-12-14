@@ -17,8 +17,10 @@ Guides safe migration from Legacy Bridge to Fabric + TurboModules + Bridgeless w
 
 ## Step 1: Run Deterministic Readiness Audit
 
+Run the readiness checker in this skill's `scripts/` directory (e.g., `<skill-dir>/scripts/check-rn-compat.mjs`, or `skills/rn-new-arch-migrator/scripts/check-rn-compat.mjs` from a repo checkout):
+
 ```bash
-node skills/rn-new-arch-migrator/scripts/check-rn-compat.mjs .
+node <skill-dir>/scripts/check-rn-compat.mjs .
 ```
 
 The checker inspects:

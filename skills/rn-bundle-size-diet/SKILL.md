@@ -16,8 +16,10 @@ Turns bloated 80MB+ React Native releases into lean, fast-downloading builds wit
 
 ## Step 1: Run Deterministic Asset & Gradle Size Audit
 
+Run the asset & Gradle shrink auditor in this skill's `scripts/` directory (e.g., `<skill-dir>/scripts/audit-rn-assets.mjs`, or `skills/rn-bundle-size-diet/scripts/audit-rn-assets.mjs` from a repo checkout):
+
 ```bash
-node skills/rn-bundle-size-diet/scripts/audit-rn-assets.mjs .
+node <skill-dir>/scripts/audit-rn-assets.mjs .
 ```
 
 The script finds:
