@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -279,6 +280,45 @@ test("scripts/audit-all.mjs chains stack detection and all matching auditors cle
     assert.ok(res.reports.flutterPerf.totalFindings >= 1);
     assert.ok(res.reports.androidGradleR8.totalFindings >= 1);
     assert.equal(res.reports.releasePreflight.status, "FAIL");
+    assert.ok(res.recommendedFixSkills.includes("flutter-dep-doctor"));
+    assert.ok(res.recommendedFixSkills.includes("app-store-release-preflight"));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("bin/cli.mjs supports --version, --help, --only, --skills, --json, and --strict exit code", () => {
+  const cli = path.join(ROOT, "bin", "cli.mjs");
+  const ver = execFileSync(process.execPath, [cli, "--version"], { encoding: "utf8" }).trim();
+  assert.match(ver, /^\d+\.\d+\.\d+$/);
+
+  const help = execFileSync(process.execPath, [cli, "--help"], { encoding: "utf8" });
+  assert.ok(help.includes("mobile-audit"));
+  assert.ok(help.includes("--strict"));
+
+  const dir = makeTempProject({
+    "pubspec.yaml": "name: demo\nenvironment:\n  sdk: '>=2.7.0 <3.0.0'\ndependencies:\n  flutter:\n    sdk: flutter\n  connectivity: ^3.0.0\n",
+    "android/app/build.gradle": "apply plugin: 'com.android.application'\nandroid { defaultConfig { targetSdk 33 } }\n",
+  });
+
+  try {
+    const jsonOut = execFileSync(process.execPath, [cli, dir, "--only=flutter", "--json"], { encoding: "utf8" });
+    const parsed = JSON.parse(jsonOut);
+    assert.equal(parsed.summary.auditorsRun, 2);
+    assert.ok(parsed.reports.flutterDeps);
+    assert.equal(parsed.reports.androidGradleR8, undefined);
+
+    const skillsOut = execFileSync(process.execPath, [cli, dir, "--skills", "--no-color"], { encoding: "utf8" });
+    assert.ok(skillsOut.includes("npx skills add crazycodeboy/awesome-mobile-agent-skills"));
+    assert.ok(skillsOut.includes("flutter-dep-doctor"));
+
+    let strictFailed = false;
+    try {
+      execFileSync(process.execPath, [cli, dir, "--strict", "--no-color"], { encoding: "utf8", stdio: "pipe" });
+    } catch (err) {
+      strictFailed = err.status === 1;
+    }
+    assert.equal(strictFailed, true, "--strict should exit with code 1 on HIGH/FAIL findings");
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

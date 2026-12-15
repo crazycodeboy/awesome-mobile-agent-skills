@@ -32,9 +32,21 @@
 
 <a id="quick-install"></a>
 
-## ⚡ Quick Install
+## ⚡ Quick Start (No Clone Required)
 
-Install the full mobile skill pack (or a single skill) in one command via the open Agent Skills CLI:
+### Option 1: Audit Your Mobile App in 3 Seconds (Works Even Without an AI Agent)
+
+Run the zero-dependency CLI auditor directly against your Flutter, React Native, Android, or iOS project:
+
+```bash
+# Auto-detect stack & run all matching auditors (zero npm dependencies, Node >= 20)
+npx github:crazycodeboy/awesome-mobile-agent-skills .
+
+# Filter auditors or enable strict CI gate (exits 1 on any HIGH/FAIL finding)
+npx github:crazycodeboy/awesome-mobile-agent-skills ./my-app --only=flutter,preflight --strict
+```
+
+### Option 2: Install Agent Skills for Claude Code / Codex / Cursor
 
 ```bash
 # Install all 12 mobile skills + smart stack router
@@ -102,14 +114,14 @@ Every core skill in this repo combines **senior mobile architecture guardrails**
 
 ## 🛠️ Deterministic CLI Scripts (Zero `npm install`)
 
-Run the **unified auto-router auditor** on any mobile project with a single command (auto-detects Flutter / RN / Android / iOS and chains every matching auditor; add `--strict` for CI failure gates or `--json` for agents):
+Run the **unified auto-router auditor** on any mobile project without cloning (`--only=flutter,rn,android,ios,preflight`, `--strict`, `--skills`, or `--json`):
 
 ```bash
-# One-command full audit (auto-detects stack & runs all matching checks)
-node scripts/audit-all.mjs /path/to/your-app
+# One-command full audit without cloning (auto-detects stack & prints exact fix skills)
+npx github:crazycodeboy/awesome-mobile-agent-skills /path/to/your-app
 
-# CI gate mode (exits 1 on any HIGH/FAIL finding)
-node scripts/audit-all.mjs /path/to/your-app --strict
+# Or from a local repo checkout
+node bin/cli.mjs /path/to/your-app --strict
 ```
 
 Or run any individual auditor directly:

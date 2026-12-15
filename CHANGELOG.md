@@ -2,6 +2,12 @@
 
 All notable changes to **Awesome Mobile Agent Skills** will be documented in this file.
 
+## [1.2.0] - 2026-12-15
+
+### Added
+- **Standalone Zero-Dep CLI (`bin/cli.mjs` / `mobile-audit`)**: Run `npx github:crazycodeboy/awesome-mobile-agent-skills .` directly on any Flutter, React Native, Android, or iOS app with zero cloning and zero npm dependencies. Supports colored terminal output, `--only`, `--strict`, `--skills`, `--json`, and auto-suggests the exact `npx skills add` flags matching detected issues.
+- **Cross-Platform Packaging Hygiene**: Added `.gitattributes` enforcing LF line endings for executable `.mjs` scripts, clean `package.json` `files` whitelist (~25 KB tarball), and `.github/workflows/publish-npm.yml`.
+
 ## [1.1.0] - 2026-12-14
 
 ### Added

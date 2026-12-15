@@ -1,22 +1,54 @@
 {
-  "name": "awesome-mobile-agent-skills",
-  "version": "1.1.0",
-  "private": true,
+  "name": "mobile-audit",
+  "version": "1.2.0",
   "type": "module",
-  "description": "Production-grade Agent Skills, smart stack router, and deterministic verification scripts for Flutter, React Native, Android, iOS, and HarmonyOS.",
+  "description": "Zero-dependency CLI auditor for Flutter, React Native, Android, iOS & HarmonyOS — catches deprecated packages, Dart jank, RN New Arch blockers, R8 hazards, Apple PrivacyInfo gaps & App Store/Play preflight failures.",
+  "author": "CrazyCodeBoy <https://www.geekailab.com>",
+  "license": "MIT",
+  "homepage": "https://skills.geekailab.com",
   "repository": {
     "type": "git",
     "url": "https://github.com/crazycodeboy/awesome-mobile-agent-skills.git"
   },
-  "homepage": "https://skills.geekailab.com",
-  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/crazycodeboy/awesome-mobile-agent-skills/issues"
+  },
+  "keywords": [
+    "mobile",
+    "flutter",
+    "react-native",
+    "android",
+    "ios",
+    "harmonyos",
+    "audit",
+    "r8",
+    "proguard",
+    "app-store",
+    "google-play",
+    "privacy-manifest",
+    "agent-skills",
+    "claude-code"
+  ],
+  "bin": {
+    "mobile-audit": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "scripts/audit-all.mjs",
+    "skills/*/scripts/*.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=20.0.0"
   },
   "scripts": {
     "validate": "node scripts/validate-skills.mjs",
     "build:docs": "node scripts/build-catalog.mjs",
-    "audit": "node scripts/audit-all.mjs",
+    "audit": "node bin/cli.mjs",
     "test": "node --test tests/verify.mjs",
     "check": "node scripts/validate-skills.mjs && node --test tests/verify.mjs"
   }

@@ -1,7 +1,7 @@
 {
   "name": "mobile-agent-skills",
   "displayName": "Awesome Mobile Agent Skills",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Production-grade Agent Skills, smart stack router, and deterministic verification scripts for Flutter, React Native, Android, iOS, and HarmonyOS.",
   "author": {
     "name": "CrazyCodeBoy",

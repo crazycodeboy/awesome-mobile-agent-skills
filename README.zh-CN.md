@@ -33,9 +33,21 @@
 
 <a id="quick-install"></a>
 
-## ⚡ 10 秒一键安装
+## ⚡ 10 秒上手（无需 Clone 仓库）
 
-通过开放 Agent Skills CLI 一行命令装进你的 Claude Code / Codex / Cursor / Antigravity：
+### 方式一：3 秒直接体检你的移动端项目（不用 AI 编程工具也能跑）
+
+在你的 Flutter / React Native / Android / iOS 项目根目录直接运行零依赖 CLI（Node.js >= 20）：
+
+```bash
+# 自动识别技术栈、串联全部匹配审计器，并给出精准修复 Skill 命令
+npx github:crazycodeboy/awesome-mobile-agent-skills .
+
+# 按栈过滤或开启严格 CI 门禁（发现 HIGH/FAIL 项即返回退出码 1）
+npx github:crazycodeboy/awesome-mobile-agent-skills ./my-app --only=flutter,preflight --strict
+```
+
+### 方式二：一行安装全部 13 个 Agent Skills（Claude Code / Codex / Cursor）
 
 ```bash
 # 安装全套 12 个移动端工程 Skill + 智能栈路由
@@ -103,14 +115,14 @@ npx skills add crazycodeboy/awesome-mobile-agent-skills --skill app-store-releas
 
 ## 🛠️ 一行命令运行本地检测脚本（可直接接入 CI）
 
-使用新增的**统一总控脚本**，自动识别项目技术栈并串联全部匹配审计器（加 `--strict` 可在发现高危项时直接以非零退出码拦截 CI，加 `--json` 输出结构化 JSON）：
+使用**零依赖统一 CLI**，无需 clone 即可直接体检任意移动端目录（支持 `--only=flutter,rn,android,ios,preflight`、`--strict`、`--skills` 与 `--json`）：
 
 ```bash
-# 一键全量体检（自动识别 Flutter / RN / Android / iOS 并串联全部检查）
-node scripts/audit-all.mjs /path/to/your-app
+# 免 clone 一键全量体检
+npx github:crazycodeboy/awesome-mobile-agent-skills /path/to/your-app
 
-# CI 门禁模式（存在 HIGH/FAIL 项即拦截）
-node scripts/audit-all.mjs /path/to/your-app --strict
+# 或在本地源码目录运行 CI 门禁模式
+node bin/cli.mjs /path/to/your-app --strict
 ```
 
 也可以单独运行任意单项脚本：
